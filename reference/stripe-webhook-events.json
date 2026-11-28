@@ -1,0 +1,33 @@
+{
+  "source": "https://renewalrescue.com/stripe-failed-payment-recovery",
+  "webhook_events": [
+    {
+      "event": "invoice.payment_failed",
+      "action": "Classify decline_code, enforce idempotency on invoice_id + attempt_count, send single branded recovery email"
+    },
+    {
+      "event": "invoice.paid",
+      "action": "Cancel pending dunning sequence immediately"
+    },
+    {
+      "event": "customer.subscription.deleted",
+      "action": "Stop all recovery outreach"
+    }
+  ],
+  "decline_classification": {
+    "soft_declines": [
+      "insufficient_funds",
+      "do_not_honor",
+      "processing_error",
+      "try_again_later",
+      "velocity_exceeded"
+    ],
+    "hard_declines": [
+      "expired_card",
+      "lost_card",
+      "stolen_card",
+      "card_not_supported",
+      "invalid_account"
+    ]
+  }
+}

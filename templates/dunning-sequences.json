@@ -1,0 +1,31 @@
+{
+  "source": "https://renewalrescue.com/stripe-failed-payment-email-templates",
+  "merge_tags": [
+    "{{customer_name}}",
+    "{{merchant_name}}",
+    "{{amount}}",
+    "{{invoice_or_billing_url}}"
+  ],
+  "stages": [
+    {
+      "file": "day-0-soft-decline.md",
+      "subject": "Action needed: your {{merchant_name}} renewal did not go through"
+    },
+    {
+      "file": "day-1-expired-card.md",
+      "subject": "Update your card on file for {{merchant_name}} ({{amount}})"
+    },
+    {
+      "file": "day-3-reminder.md",
+      "subject": "Quick reminder: update payment method for {{merchant_name}}"
+    },
+    {
+      "file": "day-7-grace-period.md",
+      "subject": "Keep your {{merchant_name}} workspace active - update billing"
+    },
+    {
+      "file": "day-14-final-notice.md",
+      "subject": "Final reminder: {{merchant_name}} subscription payment failed"
+    }
+  ]
+}
